@@ -18,6 +18,17 @@ sensor with the last measured pan, tilt and measurement time. Those attributes
 are historical diagnostics, not proof of the camera's current position; use
 the action response for arrival decisions.
 
+Actions remain registered while a configured camera is offline or retrying setup.
+A configured sensor without a loaded runtime returns an unconfirmed `not_ready`
+response. Unknown entities remain validation errors.
+
+`ptz_telemetry.check_ready` accepts the telemetry `entity_id` and returns `ready`,
+`reason`, and `measured_at` after one fresh position query, bounded to three seconds.
+It does not move the camera or establish arrival. Consumers can use it before a
+movement and react to the sensor recovering from `unavailable`; they should keep
+retries bounded and avoid triggering on every confirmation produced by their own
+requests. Setup retries use Home Assistant's native lifecycle.
+
 The `ptz_telemetry.confirm_destination` action is read-only. It returns
 `confirmed: true` only after two consecutive fresh readings agree with the
 requested coordinates within the selected tolerance. A timeout, lost connection

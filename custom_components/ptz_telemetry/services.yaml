@@ -1,3 +1,15 @@
+check_ready:
+  name: Check PTZ readiness
+  description: Read one fresh physical position to check device connectivity. Does not move the camera or confirm arrival.
+  fields:
+    entity_id:
+      name: PTZ telemetry sensor
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: ptz_telemetry
+
 confirm_destination:
   name: Confirm PTZ destination
   description: Read the physical pan/tilt position until two fresh measurements confirm the requested destination or the bounded timeout expires. Does not move the camera.

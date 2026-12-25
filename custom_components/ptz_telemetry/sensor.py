@@ -41,6 +41,10 @@ class PTZPositionSensor(SensorEntity):
         return self._runtime.status
 
     @property
+    def available(self) -> bool:
+        return self._runtime.connected and not self._runtime.closed
+
+    @property
     def extra_state_attributes(self) -> dict:
         position = self._runtime.position
         return {
@@ -49,4 +53,5 @@ class PTZPositionSensor(SensorEntity):
             "last_measured_at": position.measured_at.isoformat(),
             "stable_intervals": list(self._runtime.stable_intervals),
             "requested_destination": self._runtime.requested_destination,
+            "connected": self._runtime.connected,
         }
